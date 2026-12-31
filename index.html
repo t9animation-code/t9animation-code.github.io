@@ -43,7 +43,7 @@ button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-r
 ol{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:12px}li.me{background:#ffdf9e}li .n{font:400 22px Lalezar;width:1.3em}li .av{width:38px}li .nm{flex:1;overflow-wrap:anywhere}#big{width:100%;border-radius:14px;display:block}
 .lnk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chars button{font-size:14px;line-height:1.25}.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st div{border:3px dashed #c9b28c;border-radius:12px;min-height:66px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.2;color:#7d6a4c;padding:4px}.st .on{border:3px solid #b8321e;color:#b8321e;font-weight:700;transform:rotate(-4deg)}
-#hud,#toast{--sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath fill='%23b8321e' d='M0 0h16v8H0z'/%3E%3Cpath fill='%23fff3e2' d='M0 8l4-6 4 6z'/%3E%3Cpath fill='%2312303a' d='M8 0l4 6 4-6z'/%3E%3C/svg%3E");--ring:inset 0 0 0 1px #fff3e22e}
+#hud,#toast,.upd{--sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath fill='%23b8321e' d='M0 0h16v8H0z'/%3E%3Cpath fill='%23fff3e2' d='M0 8l4-6 4 6z'/%3E%3Cpath fill='%2312303a' d='M8 0l4 6 4-6z'/%3E%3C/svg%3E");--ring:inset 0 0 0 1px #fff3e22e}
 #pn,#hud #goal,#hud #rc,html #toast{background:var(--sadu) center top/16px 8px repeat-x,var(--dark);color:var(--paper);border-radius:12px;box-shadow:var(--ring);overflow:hidden}
 #tr{gap:8px}#pn{box-sizing:border-box;width:172px;padding-top:8px}#pn:has(#task:not([hidden])){width:206px;max-width:100%}#hud u{display:inline-block;direction:ltr;unicode-bidi:isolate;text-decoration:none}#hud u i{display:inline-block;width:.56em;text-align:center;font-style:normal}#pn .v b{white-space:nowrap}
 #pn>div{background:none;color:var(--paper);border-radius:0;padding:6px 12px;font-weight:700;font-size:15px;line-height:1.35}#pn>div+div{border-top:1px solid #fff3e22e}
@@ -60,6 +60,9 @@ html #toast{padding:17px 18px 9px}
 #lng{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;margin:auto;width:max-content;z-index:21;display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--dark);direction:rtl}#reg[hidden]~#lng{display:none}
 #lng button{min-height:44px;min-width:96px;background:none;color:var(--ink);font-size:17px;border-radius:11px}#lng button[aria-pressed=true]{background:var(--sun);color:#3a2205;font-weight:700}
 #reg{padding-top:calc(max(12px,env(safe-area-inset-top)) + 60px)}#reg:lang(en) h1{font-size:min(54px,12.6vw);white-space:nowrap}#ky:lang(en):not(.op) #kyb{flex-direction:row-reverse}
+#tap{flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));cursor:pointer}#tap button{background:none;box-shadow:none;padding:0;min-height:0;border-radius:999px;flex:none}#tap span{display:block}
+.upd{box-sizing:border-box;width:100%;max-width:460px;overflow-y:auto;overscroll-behavior:contain;background:var(--sadu) center top/16px 8px repeat-x,var(--dark);color:var(--paper);border-radius:12px;box-shadow:var(--ring);padding:18px 16px 12px;text-align:start}
+.upd h2{font:400 22px/1.2 Lalezar,Tajawal,Tahoma;color:var(--sun);margin:0 0 6px}.upd ul{list-style:none;margin:0;padding:0}.upd li{position:relative;border-radius:0;padding:7px 0;padding-inline-start:20px;font-weight:700;font-size:16px;line-height:1.45}.upd li+li{border-top:1px solid #fff3e22e}.upd li:before{content:'';position:absolute;inset-inline-start:3px;top:15px;width:8px;height:8px;background:var(--sun);transform:rotate(45deg)}@media(max-height:480px){#reg.wait #ld{visibility:hidden}#tap{gap:10px;padding-bottom:12px}#tap span{font-size:20px;padding:8px 24px}}
 #mpp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}:root:has(#mapv:not([hidden])) #toast{z-index:8}
 </style>
 <script>
@@ -568,6 +571,9 @@ for(const l of `سائح في الكويت=>Tourist in Kuwait
 سكر البيت وحجز السيارة=>locked the house and took the car
 {} و{}=>{} and {}
 اللغة=>Language
+التحديثات=>Updates
+تم إضافة بنوك لأخذ قروض لشراء منزل أو سيارة، وتحديد مدة القرض=>Banks added: take a loan to buy a house or a car, and choose how long to pay it back
+تم إضافة منطقة الخيران=>Al-Khiran area added
 {}: «{}»=>{}: "{}"
 «{}»=>"{}"
 {}: {n}=>{}: {n}
@@ -2268,7 +2274,7 @@ const dcd=(c,x)=>new Promise((ok,no)=>{const p=c.decodeAudioData(x,ok,no);if(p&&
 const calc=()=>{const q=oudJ(24000),run=()=>{if(!want){busy=0;return}const t=performance.now();while(q.job.length&&performance.now()-t<12)q.job.shift()();if(q.job.length)return setTimeout(run,14);busy=0;if(!ac)return;const x=ac.createBuffer(2,q.n,24000);x.getChannelData(0).set(q.L);x.getChannelData(1).set(q.R);buf=x;lp=null;play()};run()};
 const make=async()=>{if(busy||buf||!ac)return;busy=1;try{const x=await load();let d;try{d=await dcd(new(window.OfflineAudioContext||webkitOfflineAudioContext)(2,1,24000),x.slice(0))}catch{d=await dcd(ac,x.slice(0))}if(d.duration<57.1)throw 0;lp=[2,57.04];buf=want?d:null;busy=0;play()}catch{raw=null;calc()}};
 return{play,on(){want=1;setTimeout(()=>{if(want){initS();make();play()}},60)},off(){want=0;buf=null;if(src){const s=src,t=ac.currentTime,v=g.gain;v.cancelScheduledValues(t);v.setValueAtTime(v.value,t);v.linearRampToValueAtTime(0,t+1.2);s.stop(t+1.3);src=null}},make,get st(){return{want,busy,pc:!!buf,file:!!lp,src:!!src,v:g&&g.gain.value,ac:ac&&ac.state}}}})();
-let ac=null,AU=null,mg=null;const initS=()=>{if(!mem.snd)return;try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);AU=mkA(ac,mg);ac.onstatechange=()=>{if(ac.state==='running'){tapX();menuS.make();menuS.play()}}}if(ac.state!=='running')ac.resume().then(()=>menuS.play()).catch(()=>{});else menuS.play()}catch{}};
+let ac=null,AU=null,mg=null;const initS=()=>{if(!mem.snd)return;try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);AU=mkA(ac,mg);ac.onstatechange=()=>{if(ac.state==='running'){menuS.make();menuS.play()}}}if(ac.state!=='running')ac.resume().then(()=>menuS.play()).catch(()=>{});else menuS.play()}catch{}};
 for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,initS,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):mem.snd&&ac.resume().catch(()=>{})});
 const sound=()=>{if(!AU||!mem.snd||ac.state!=='running')return;const c=P.car;AU.update(ac.currentTime,{x:P.x,z:P.z,y:c?CA.y+CA.ox:CA.y,vx:c?Math.sin(c.h)*c.v:0,vz:c?Math.cos(c.h)*c.v:0,car:P.on&&c,gas:c?.gas||0,tf:[...TF,...RC()],gulls:GU,night:skyM.uniforms.n.value})};
@@ -2458,7 +2464,11 @@ setTask();hud()}
 const whr=id=>{const w=WS[id],s=mem.g[id];if(w&&w.in)return'بالبيت';const x=w?w.x:s&&s.x,z=w?w.z:s&&s.z;return isFinite(x)&&isFinite(z)?stN(x,z):'الكويت'};
 /* المتصفح ما يسمح بالصوت قبل أول لمسة: شاشة العنوان أول، وبعد اللمسة تطلع القائمة واللحن مع بعض */
 let tapE=null,tapQ=0;const tapX=()=>{if(!tapE)return;tapE.remove();tapE=null;$('#reg').classList.remove('wait')};
-const tapS=()=>{if(tapQ++||!mem.snd||navigator.userActivation?.hasBeenActive||ac?.state==='running')return;tapE=document.createElement('button');tapE.id='tap';tapE.innerHTML='<span>المس الشاشة عشان تبدأ</span>';tapE.onclick=()=>{initS();tapX()};document.body.append(tapE);$('#reg').classList.add('wait');addEventListener('keydown',()=>tapX(),{once:true})};
+const UPD=["تم إضافة بنوك لأخذ قروض لشراء منزل أو سيارة، وتحديد مدة القرض", "تم إضافة منطقة الخيران"];
+/* البوكس ياخذ المساحة اللي بين الجملة اللي تحت الاسم وزر اللمس، وإذا كثرت التحديثات ينزل بالإصبع */
+const tapF=()=>{const u=tapE&&tapE.querySelector('.upd');if(!u)return;const t=$(innerHeight<=480?'#reg h1':'#ld').getBoundingClientRect().bottom,k=tapE.querySelector('button').getBoundingClientRect().top;u.style.maxHeight=Math.max(120,k-16-t-14)+'px'};
+const tapS=()=>{if(tapQ++||window.NOTAP)return;tapE=document.createElement('div');tapE.id='tap';tapE.innerHTML=`<section class="upd" aria-label="التحديثات"><h2>التحديثات</h2><ul>${UPD.map(u=>`<li>${u}</li>`).join('')}</ul></section><button><span>المس الشاشة عشان تبدأ</span></button>`;tapE.onclick=()=>{initS();tapX()};document.body.append(tapE);$('#reg').classList.add('wait');requestAnimationFrame(tapF);setTimeout(tapF,300);document.fonts?.ready.then(tapF);
+const k=e=>{if(!tapE)return removeEventListener('keydown',k);if((e.key==='Enter'||e.key===' ')&&!e.target.closest?.('#lng')){e.preventDefault();initS();tapX()}};addEventListener('keydown',k)};addEventListener('resize',tapF);
 function reg(){menuS.on();tapS();$('#reg').hidden=false;$('#ld').textContent='اكتشف، تسوق، واعرف أسرارها';const L=Object.values(mem.players).filter(p=>mem.g[p.id]),p=L.find(p=>p.id===mem.last)||L[L.length-1];if(!p)return regF();
 $('#rb').innerHTML=`<div class="mnu"><button class="go cont" data-l="${esc(p.id)}"><span class="pf">${AV(+p.char||0)}${CH[+p.char]?FLA(+p.char):''}</span><span class="ct"><b>أكمل اللعب</b><small>${esc(p.name)}، ${esc(whr(p.id))}، ${(+mem.g[p.id].kd||0).toLocaleString('en-US')}&nbsp;د.ك</small></span></button><button class="nwg" data-n="1">لعبة جديدة</button></div>${L.length>1?`<div class="old">${L.filter(q=>q!==p).map(q=>`<button data-l="${esc(q.id)}">أكمل لعبة ${esc(q.name)}</button>`).join('')}</div>`:''}`;
 $('#rb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n)return regF(1);if(b.dataset.l&&mem.players[b.dataset.l]){mem.me=b.dataset.l;save();enter()}}}
